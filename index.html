@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AlyszAgent — the AI agent that ships code</title>
+<meta name="description" content="Describe the task. AlyszAgent plans, writes, tests and hands you a reviewed diff — in one macOS-style workspace."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310054D'/%3E%3Cpath d='M19 47 L32 15 L45 47' stroke='%23EEEEEE' stroke-width='5.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24.5 36 H39.5' stroke='%23787A91' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="AlyszAgent home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#10054D"/>
+        <path d="M19 47 L32 15 L45 47" stroke="#EEEEEE" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24.5 36 H39.5" stroke="#787A91" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+      <span>AlyszAgent</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#studio" data-studio>Studio</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#" id="docsLink">Docs</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="#waitlist">Join waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="pill reveal"><span class="dot"></span> Private beta · autonomous coding agent</p>
+    <h1 class="reveal"><span id="typed"></span><span class="caret" aria-hidden="true"></span></h1>
+    <p class="sub reveal">Describe what you want built. AlyszAgent plans the change, writes the code, runs the tests, and hands you a clean diff — inside one focused workspace.</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="#studio" data-studio>Watch it code
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#waitlist">Join waitlist</a>
+    </div>
+    <p class="hero-note reveal">no install · no credit card · just a task</p>
+  </section>
+
+  <div class="stage reveal" id="demo">
+    <div class="macos" aria-label="AlyszAgent demo window">
+      <div class="titlebar">
+        <span class="light close"></span><span class="light min"></span><span class="light max"></span>
+        <span class="titlebar-title">AlyszAgent — workspace</span>
+        <span class="badge" id="agentBadge">idle</span>
+      </div>
+      <div class="window-body">
+        <aside class="sidebar">
+          <p class="side-h">TASK</p>
+          <p class="task" id="taskText">Add a token-bucket rate limiter with Redis backing.</p>
+          <p class="side-h">PLAN</p>
+          <ul class="plan" id="planList"></ul>
+          <p class="side-h">FILES</p>
+          <ul class="filetree">
+            <li class="dir">▾ src/</li>
+            <li class="file active" id="ftLimiter">limiter.py</li>
+            <li class="file" id="ftTest">test_limiter.py</li>
+            <li class="dir" style="margin-top:4px">▾ tests/</li>
+            <li class="file">conftest.py</li>
+          </ul>
+        </aside>
+        <section class="editor">
+          <div class="tabbar"><div class="tab"><span class="dot"></span><span id="editorTabName">limiter.py</span></div><select class="lang-pick" id="langPick" aria-label="Language"><option value="python">Python</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="go">Go</option><option value="rust">Rust</option><option value="sql">SQL</option></select></div>
+          <pre class="code" id="codePane"><code></code><span class="code-caret" aria-hidden="true"></span></pre>
+        </section>
+        <section class="terminal">
+          <div class="term-h">agent://terminal</div>
+          <pre class="term-out" id="termOut"></pre>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee reveal" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section id="features">
+    <div class="wrap">
+      <span class="kicker reveal">Capabilities</span>
+      <h2 class="h2 reveal">Not autocomplete.<br/><em>An agent that owns the loop.</em></h2>
+      <p class="sec-sub reveal">It decides what to touch, proves its work, and shows its reasoning at every step. You stay the reviewer.</p>
+      <div class="bento">
+        <article class="cell reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/></svg></span>
+          <h3>Plans before it types</h3>
+          <p>Every task expands into an explicit, editable checklist. You see the steps, files and risks before a single line is written.</p>
+        </article>
+        <article class="cell reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v14H4zM14 5h6v14h-6zM10 9l2 3-2 3"/></svg></span>
+          <h3>Writes across files</h3>
+          <p>It reads the whole project, not one buffer. New modules, matching tests, doc updates — coordinated in one pass.</p>
+        </article>
+        <article class="cell reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <h3>Tests its own work</h3>
+          <p>Every change executes against your suite. Failures loop back into the agent until the run is green.</p>
+          <div class="mini"><i>$</i> pytest -q<br/><b>6 passed</b> in 0.42s</div>
+        </article>
+        <article class="cell reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/></svg></span>
+          <h3>Reviews the diff</h3>
+          <p>A line-by-line diff with a plain-English summary. You stay the reviewer; it stays the intern.</p>
+        </article>
+        <article class="cell wide reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <h3>Interruptible, always</h3>
+          <p>Any keystroke pauses the loop and hands control back. Redirect mid-task without losing context.</p>
+          <div class="mini"><i>agent</i> paused — waiting for input…<br/><b>context kept</b> · 12 steps · 3 files touched</div>
+        </article>
+        <article class="cell wide reveal">
+          <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 14h4"/></svg></span>
+          <h3>Works where you work</h3>
+          <p>Browser workspace, CLI companion, or straight into your CI as a review bot. Same agent, same memory.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <span class="kicker reveal">Workflow</span>
+      <h2 class="h2 reveal">Three steps. <em>One cup of coffee.</em></h2>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">1</span>
+          <h3>Describe the task</h3>
+          <p>"Add a token-bucket rate limiter with Redis backing and 90% test coverage." Plain language is fine.</p>
+          <span class="tag">you → agent</span>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">2</span>
+          <h3>Watch it work</h3>
+          <p>The plan appears, code streams into the editor, tests run in the terminal. Interrupt or redirect at any point.</p>
+          <span class="tag">agent runs</span>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">3</span>
+          <h3>Review and merge</h3>
+          <p>Accept the diff, request changes, or ask follow-ups. The agent keeps full context of the conversation.</p>
+          <span class="tag">you approve</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="quote-box reveal">
+      <blockquote>"It's the first agent demo where the terminal <em>actually going green</em> felt like a release checklist, not a demo trick."</blockquote>
+      <p class="quote-by">— beta tester, platform team</p>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <div class="wrap">
+      <div class="wait-card reveal">
+        <h2>Get early access</h2>
+        <p>AlyszAgent is in private beta. Join the list and we'll send your invite when a seat opens.</p>
+        <form class="wait-form" id="waitlistForm" novalidate>
+          <input type="email" id="waitlistEmail" placeholder="you@company.com" required aria-label="Email address" autocomplete="email"/>
+          <button class="btn btn-primary" type="submit">Join waitlist</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p><span class="brand-inline">AlyszAgent</span> — for people who'd rather review code than write boilerplate.</p>
+    <p>Demo site. The agent simulation runs entirely in your browser.</p>
+  </div>
+</footer>
+
+
+<div class="studio" id="studio" role="dialog" aria-modal="true" aria-label="AlyszAgent Studio" hidden>
+  <div class="st-top">
+    <a class="st-brand" href="#top" data-studio-close aria-label="Back to AlyszAgent">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#10054D"/><path d="M19 47 L32 15 L45 47" stroke="#EEEEEE" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.5 36 H39.5" stroke="#787A91" stroke-width="5.5" stroke-linecap="round"/></svg>
+      <span>AlyszAgent</span>
+    </a>
+    <span class="st-pill">studio</span>
+    <div class="st-account">
+      <span><b>Axel</b> · Free</span>
+      <div class="st-avatar" title="Signed in as Axel">A</div>
+      <button class="btn btn-ghost btn-sm" data-studio-close type="button">Back to site</button>
+    </div>
+  </div>
+  <div class="st-body st-body-1">
+    <main class="st-main st-main-chat" id="stMain">
+      <section class="st-chat st-chat-only" aria-label="Chat">
+        <div class="st-chat-h">
+          <div>
+            <p class="st-eyebrow">Chat</p>
+            <h2 class="st-h2">Ask, build, ship.</h2>
+          </div>
+          <div class="st-modelwrap">
+            <button class="st-tok st-modelbtn" id="stModelBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="stPicker" title="Choose a model">
+              <span id="stModelName">deepseek-v4.1-flash-free</span>
+              <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+
+            <div class="st-picker" id="stPicker" role="listbox" aria-label="Models" hidden></div>
+          </div>
+        </div>
+        <div class="st-msgs" id="stMsgs" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <form class="st-composer" id="stForm">
+          <textarea id="stInput" rows="1" placeholder="Describe the task — or just say hi…" aria-label="Message" autocomplete="off"></textarea>
+          <button class="btn btn-primary btn-sm" id="stSend" type="submit">Send</button>
+        </form>
+        <p class="st-demo" id="stDemo">OpenCode Free · public endpoint · <a id="stProviderLink" href="https://opencode.ai/zen/v1/models" target="_blank" rel="noreferrer">model list</a></p>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="st-toast" id="stToast" role="status" aria-live="polite"></div>
+
+<div class="docs-backdrop" id="docsBackdrop" hidden></div>
+<aside class="docs" id="docs" role="dialog" aria-modal="true" aria-label="AlyszAgent documentation" hidden>
+  <div class="docs-head">
+    <h2>Docs</h2>
+    <button class="docs-close" id="docsClose" aria-label="Close documentation">&times;</button>
+  </div>
+  <input class="docs-search" id="docsSearch" type="search" placeholder="Search docs…" aria-label="Search documentation"/>
+  <div class="docs-layout">
+    <nav class="docs-sidebar" id="docsSidebar" aria-label="Documentation pages"></nav>
+    <article class="docs-page" id="docsPage"></article>
+  </div>
+  <div class="docs-pager">
+    <button class="btn btn-ghost btn-sm" id="docsPrev">&larr; Previous</button>
+    <button class="btn btn-ghost btn-sm" id="docsNext">Next &rarr;</button>
+  </div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/studio.js"></script>
+</body>
+</html>
